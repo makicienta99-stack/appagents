@@ -1,0 +1,15 @@
+{
+  "name": "cleanconnect",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CleanConnect: South Florida cleaning marketplace (PWA on Netlify + Supabase)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

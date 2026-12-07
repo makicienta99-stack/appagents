@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Agent Console – CleanConnect</title>
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/console/console.css">
+  <script type="module" src="/console/console.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><img src="/icons/icon-192.png" alt="" width="36" height="36"><span>CleanConnect · Agent Console</span></a>
+      <div class="header-actions"><button type="button" id="logout" class="btn btn-small btn-outline" hidden>Log out</button></div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="section">
+    <div class="wrap">
+      <section id="login-view" aria-labelledby="login-title" hidden>
+        <h1 id="login-title">Owner login</h1>
+        <form id="login-form" class="card form narrow">
+          <div class="field">
+            <label for="password">Console password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Log in</button>
+          <p id="login-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="app-view" hidden>
+        <h1>Agent Console</h1>
+        <p class="hint">Chat with the project's agents. They can read the code and <strong>propose</strong> changes. Nothing changes on the site until you click <strong>Approve</strong>; then the change is committed to GitHub and Netlify redeploys.</p>
+
+        <div class="console-layout">
+          <section aria-labelledby="agents-title" class="agents-panel">
+            <h2 id="agents-title">Agents</h2>
+            <ul id="agent-list" class="agent-list"></ul>
+          </section>
+
+          <section aria-labelledby="chat-title" class="chat-panel card">
+            <h2 id="chat-title">Choose an agent</h2>
+            <p id="chat-agent-info" class="hint"></p>
+            <div id="chat-log" class="chat-log" aria-live="polite" aria-relevant="additions"></div>
+            <p id="chat-working" class="status" role="status" aria-live="polite"></p>
+            <form id="chat-form" class="chat-form" hidden>
+              <label for="chat-input">Message</label>
+              <textarea id="chat-input" rows="3" required placeholder="e.g. Change the hero headline to mention Boca Raton"></textarea>
+              <div class="chat-actions">
+                <button type="submit" class="btn btn-primary" id="send-btn">Send</button>
+                <button type="button" class="btn btn-outline" id="new-chat">New chat</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <section id="proposal" class="card proposal" aria-labelledby="proposal-title" tabindex="-1" hidden>
+          <h2 id="proposal-title">Proposed change</h2>
+          <p id="proposal-meta" class="hint"></p>
+          <p id="proposal-summary"></p>
+          <div id="proposal-files"></div>
+          <div class="chat-actions">
+            <button type="button" class="btn btn-primary" id="approve-btn">Approve and deploy</button>
+            <button type="button" class="btn btn-outline" id="reject-btn">Reject</button>
+          </div>
+          <p id="proposal-status" class="status" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

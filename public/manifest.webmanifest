@@ -1,0 +1,21 @@
+{
+  "name": "CleanConnect – South Florida Cleaning",
+  "short_name": "CleanConnect",
+  "description": "Book trusted cleaning pros in Miami-Dade, Broward and Palm Beach.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0e7c86",
+  "lang": "en-US",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Book a cleaning", "url": "/#book" },
+    { "name": "Become a pro", "url": "/#pros" }
+  ]
+}

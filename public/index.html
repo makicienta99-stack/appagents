@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CleanConnect – Reliable cleaning in South Florida</title>
+  <meta name="description" content="Book vetted, insured cleaners in Miami-Dade, Broward and Palm Beach. Homes, Airbnb turnovers and rentals. English and Spanish.">
+  <meta name="theme-color" content="#0e7c86">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="CleanConnect">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/config.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="CleanConnect home">
+        <img src="/icons/icon-192.png" alt="" width="36" height="36">
+        <span>CleanConnect</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#book" data-i18n="navBook">Book</a></li>
+          <li><a href="#hosts" data-i18n="navHosts">Airbnb hosts</a></li>
+          <li><a href="#pros" data-i18n="navPros">Become a pro</a></li>
+          <li><a href="#help" data-i18n="navHelp">Help</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="install-btn" class="btn btn-small btn-outline" hidden data-i18n="install">Install app</button>
+        <button type="button" id="lang-toggle" class="btn btn-small btn-outline" lang="es" data-i18n="langToggle" data-i18n-aria-label="langToggleLabel" aria-label="Cambiar a español">Español</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="ios-hint" class="ios-hint" role="note" hidden>
+    <p data-i18n="iosHint">To install: tap Share, then “Add to Home Screen”.</p>
+    <button type="button" class="btn btn-small btn-outline" id="ios-hint-close" data-i18n="dismiss">Dismiss</button>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <h1 data-i18n="heroTitle">Reliable cleaning in South Florida, booked in 60 seconds</h1>
+        <p class="lead" data-i18n="heroText">Vetted, insured cleaners for homes, Airbnb turnovers and rentals in Miami-Dade, Broward and Palm Beach. All-in prices, photo proof, English and Spanish.</p>
+        <a class="btn btn-primary btn-large" href="#book" data-i18n="heroCta">Get your price</a>
+        <ul class="trust-list">
+          <li data-i18n="trust1">Background-checked pros</li>
+          <li data-i18n="trust2">All-in prices, no surprises</li>
+          <li data-i18n="trust3">Free re-clean guarantee</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="book" class="section" aria-labelledby="book-title">
+      <div class="wrap">
+        <h2 id="book-title" data-i18n="bookTitle">Get a price and request a cleaning</h2>
+
+        <form id="booking-form" class="card form" novalidate>
+          <div id="booking-errors" class="error-summary" tabindex="-1" hidden></div>
+
+          <fieldset>
+            <legend data-i18n="stepHome">1. Your home and service</legend>
+
+            <div class="field">
+              <label for="service" data-i18n="service">Service</label>
+              <select id="service" name="service">
+                <option value="standard" data-i18n="svc_standard">Standard clean</option>
+                <option value="deep" data-i18n="svc_deep">Deep clean</option>
+                <option value="move_out" data-i18n="svc_move_out">Move-in / move-out</option>
+                <option value="str_turnover" data-i18n="svc_str_turnover">Airbnb / rental turnover</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="bedrooms" data-i18n="bedrooms">Bedrooms</label>
+                <select id="bedrooms" name="bedrooms">
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4" data-i18n="bed4">4 or more</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="baths" data-i18n="baths">Bathrooms</label>
+                <select id="baths" name="baths">
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" id="frequency-field">
+              <label for="frequency" data-i18n="frequency">How often?</label>
+              <select id="frequency" name="frequency" aria-describedby="frequency-hint">
+                <option value="once" data-i18n="freq_once">One time</option>
+                <option value="monthly" data-i18n="freq_monthly">Monthly (5% off)</option>
+                <option value="biweekly" data-i18n="freq_biweekly">Every 2 weeks (10% off)</option>
+                <option value="weekly" data-i18n="freq_weekly">Weekly (15% off)</option>
+              </select>
+              <p class="hint" id="frequency-hint" data-i18n="freqHint">Recurring discounts apply to standard cleans.</p>
+            </div>
+
+            <fieldset class="checks">
+              <legend data-i18n="addOns">Add-ons</legend>
+              <label class="check"><input type="checkbox" name="addOns" value="oven"> <span data-i18n="add_oven">Inside oven</span></label>
+              <label class="check"><input type="checkbox" name="addOns" value="fridge"> <span data-i18n="add_fridge">Inside fridge</span></label>
+              <label class="check"><input type="checkbox" name="addOns" value="windows"> <span data-i18n="add_windows">Interior windows</span></label>
+              <label class="check"><input type="checkbox" name="addOns" value="laundry"> <span data-i18n="add_laundry">Laundry</span></label>
+              <label class="check"><input type="checkbox" name="addOns" value="balcony"> <span data-i18n="add_balcony">Balcony / patio</span></label>
+              <label class="check"><input type="checkbox" name="addOns" value="pet_hair"> <span data-i18n="add_pet_hair">Pet hair</span></label>
+            </fieldset>
+
+            <label class="check"><input type="checkbox" name="sameDay" id="sameDay"> <span data-i18n="sameDay">Same-day service (+25%)</span></label>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="stepWhen">2. Where and when</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="zip" data-i18n="zip">ZIP code</label>
+                <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="zip-hint">
+                <p class="hint" id="zip-hint" data-i18n="zipHint">We serve Miami-Dade, Broward and Palm Beach (ZIP codes starting 330–334).</p>
+              </div>
+              <div class="field">
+                <label for="date" data-i18n="date">Preferred date</label>
+                <input id="date" name="date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="time" data-i18n="time">Preferred time</label>
+                <select id="time" name="time">
+                  <option value="morning" data-i18n="time_morning">Morning (8–12)</option>
+                  <option value="afternoon" data-i18n="time_afternoon">Afternoon (12–4)</option>
+                  <option value="evening" data-i18n="time_evening">Evening (4–7)</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <section class="summary" aria-labelledby="summary-title">
+            <h3 id="summary-title" data-i18n="summaryTitle">Your price</h3>
+            <div id="price-summary" aria-live="polite" aria-atomic="true"></div>
+            <p class="hint" data-i18n="summaryNote">The price you see is the price you pay. Your pro keeps a fair share; no hidden fees.</p>
+          </section>
+
+          <fieldset>
+            <legend data-i18n="stepContact">3. Your contact details</legend>
+            <div class="field">
+              <label for="name" data-i18n="name">Full name</label>
+              <input id="name" name="name" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="phone" data-i18n="phone">Mobile phone</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required>
+              </div>
+              <div class="field">
+                <label for="email" data-i18n="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="preferredLanguage" data-i18n="language">Preferred language</label>
+              <select id="preferredLanguage" name="preferredLanguage">
+                <option value="en" data-i18n="lang_en">English</option>
+                <option value="es" data-i18n="lang_es">Spanish</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="notes" data-i18n="notes">Notes for your cleaner (optional)</label>
+              <textarea id="notes" name="notes" rows="3" maxlength="1000" aria-describedby="notes-hint"></textarea>
+              <p class="hint" id="notes-hint" data-i18n="notesHint">Parking, pets, priorities. Don't include door or lockbox codes; we'll ask for those securely later.</p>
+            </div>
+            <label class="check"><input type="checkbox" name="consent" id="consent" required> <span data-i18n="consent">I agree to be contacted about this request by text or email.</span></label>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary btn-large btn-block" data-i18n="submit">Request this cleaning</button>
+          <div id="booking-status" class="status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="hosts" class="section section-alt" aria-labelledby="hosts-title">
+      <div class="wrap">
+        <h2 id="hosts-title" data-i18n="hostsTitle">Built for Airbnb and short-term-rental hosts</h2>
+        <div class="grid-3">
+          <article class="card"><h3 data-i18n="hosts1Title">Turnovers on time</h3><p data-i18n="hosts1Text"></p></article>
+          <article class="card"><h3 data-i18n="hosts2Title">Photo proof every time</h3><p data-i18n="hosts2Text"></p></article>
+          <article class="card"><h3 data-i18n="hosts3Title">Host Pro membership</h3><p data-i18n="hosts3Text"></p></article>
+        </div>
+        <div class="card managers">
+          <h3 data-i18n="managersTitle">Property managers</h3>
+          <p data-i18n="managersText"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title" data-i18n="howTitle">How it works</h2>
+        <ol class="steps">
+          <li data-i18n="how1"></li>
+          <li data-i18n="how2"></li>
+          <li data-i18n="how3"></li>
+          <li data-i18n="how4"></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="pros" class="section section-alt" aria-labelledby="pros-title">
+      <div class="wrap">
+        <h2 id="pros-title" data-i18n="prosTitle">Become a CleanConnect pro</h2>
+        <p data-i18n="prosText"></p>
+        <form id="pro-form" class="card form" novalidate>
+          <div id="pro-errors" class="error-summary" tabindex="-1" hidden></div>
+          <div class="field">
+            <label for="pro-name" data-i18n="name">Full name</label>
+            <input id="pro-name" name="name" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="pro-phone" data-i18n="phone">Mobile phone</label>
+              <input id="pro-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required>
+            </div>
+            <div class="field">
+              <label for="pro-email" data-i18n="email">Email</label>
+              <input id="pro-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="pro-zip" data-i18n="proZip">ZIP code where you work</label>
+              <input id="pro-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required>
+            </div>
+            <div class="field">
+              <label for="pro-experience" data-i18n="experience">Years of cleaning experience</label>
+              <select id="pro-experience" name="experience">
+                <option value="0" data-i18n="exp_0">Less than 1</option>
+                <option value="1" data-i18n="exp_1">1–3</option>
+                <option value="3" data-i18n="exp_3">3–5</option>
+                <option value="5" data-i18n="exp_5">5 or more</option>
+              </select>
+            </div>
+          </div>
+          <fieldset class="checks">
+            <legend data-i18n="proLanguages">Languages you speak</legend>
+            <label class="check"><input type="checkbox" name="languages" value="en"> <span data-i18n="lang_en">English</span></label>
+            <label class="check"><input type="checkbox" name="languages" value="es"> <span data-i18n="lang_es">Spanish</span></label>
+            <label class="check"><input type="checkbox" name="languages" value="ht"> <span data-i18n="lang_ht">Haitian Creole</span></label>
+            <label class="check"><input type="checkbox" name="languages" value="pt"> <span data-i18n="lang_pt">Portuguese</span></label>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="hasInsurance"> <span data-i18n="hasInsurance">I have liability insurance (or my company does)</span></label>
+          <label class="check"><input type="checkbox" name="consent" required> <span data-i18n="consent">I agree to be contacted about this request by text or email.</span></label>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="proSubmit">Apply to join</button>
+          <div id="pro-status" class="status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="help" class="section" aria-labelledby="help-title">
+      <div class="wrap">
+        <h2 id="help-title" data-i18n="helpTitle">Help</h2>
+        <details class="card"><summary data-i18n="faq1q"></summary><p data-i18n="faq1a"></p></details>
+        <details class="card"><summary data-i18n="faq2q"></summary><p data-i18n="faq2a"></p></details>
+        <details class="card"><summary data-i18n="faq3q"></summary><p data-i18n="faq3a"></p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="#help" data-i18n="navHelp">Help</a> · <span data-i18n="footerHelp"></span></p>
+      <p data-i18n="footerArea">Serving Miami-Dade, Broward and Palm Beach counties.</p>
+      <p>© 2026 CleanConnect</p>
+    </div>
+  </footer>
+</body>
+</html>

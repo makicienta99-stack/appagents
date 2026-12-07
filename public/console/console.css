@@ -1,0 +1,28 @@
+.narrow { max-width: 420px; }
+.console-layout { display: grid; gap: 1rem; grid-template-columns: minmax(220px, 300px) 1fr; align-items: start; }
+@media (max-width: 800px) { .console-layout { grid-template-columns: 1fr; } }
+.agent-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.agent-btn { width: 100%; text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius); padding: .75rem; font: inherit; cursor: pointer; color: var(--ink); }
+.agent-btn[aria-pressed="true"] { border-color: var(--brand); border-width: 3px; background: #e9f6f7; }
+.agent-btn strong { display: block; font-size: 1.05rem; }
+.agent-model { display: inline-block; font-size: .8rem; font-weight: 600; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; margin: .25rem 0; }
+.agent-personality { display: block; color: var(--muted); font-size: .9rem; }
+.chat-log { display: grid; gap: .75rem; max-height: 60vh; overflow-y: auto; margin: 1rem 0; }
+.msg { padding: .75rem 1rem; border-radius: var(--radius); white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg-user { background: var(--brand); color: #fff; justify-self: end; max-width: 85%; }
+.msg-assistant { background: var(--bg-alt); border: 1px solid var(--line); }
+.msg-error { background: #fdecea; border: 1px solid var(--error); color: var(--error); }
+.msg .who { display: block; font-size: .8rem; font-weight: 700; margin-bottom: .25rem; }
+.chat-form textarea { margin-bottom: .5rem; }
+.chat-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.proposal { margin-top: 1.5rem; border-width: 2px; border-color: var(--brand); }
+.file-diff { margin: 1rem 0; }
+.file-diff h3 { font-size: 1rem; font-family: ui-monospace, monospace; margin: 0 0 .25rem; }
+.diff { font: .85rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; background: #fafcfc; border: 1px solid var(--line); border-radius: 8px; padding: .5rem; overflow-x: auto; max-height: 50vh; margin: 0; }
+.diff span { display: block; white-space: pre; }
+.diff .add { background: #e3f6e8; color: #145226; }
+.diff .del { background: #fde7e5; color: #8c1d16; }
+.diff .add::before { content: "+ "; }
+.diff .del::before { content: "− "; }
+.diff .ctx::before { content: "  "; }
+.diff .gap { color: var(--muted); font-style: italic; }

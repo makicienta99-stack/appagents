@@ -26,7 +26,7 @@ import { describe, it, expect } from "vitest";
 import { quote } from "../../src/shared/pricing.js";
 describe("pricing", () => {
   it("2-bed standard biweekly gets 10% off", () => {
-    expect(quote({ service: "standard", bedrooms: 2, baths: 2, frequency: "biweekly" }).totalCents).toBe(13050);
+    expect(quote({ service: "standard", bedrooms: 2, baths: 2, frequency: "biweekly" }).cleaningCents).toBe(13050);
   });
   it("same-day STR turnover adds a surcharge", () => {
     const base = quote({ service: "str_turnover", bedrooms: 1, baths: 1 });
