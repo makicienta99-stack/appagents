@@ -2,9 +2,9 @@
 
 > Sources: Netlify docs ([Functions overview](https://docs.netlify.com/build/functions/overview/), [Functions API](https://docs.netlify.com/build/functions/api/), [Functions configuration & limits](https://docs.netlify.com/build/functions/configuration/), [Background Functions](https://docs.netlify.com/build/functions/background-functions/), [Environment variables & functions](https://docs.netlify.com/build/functions/environment-variables/), [Netlify Blobs](https://docs.netlify.com/build/data-and-storage/netlify-blobs/), [Rate limiting](https://docs.netlify.com/manage/security/secure-access-to-sites/rate-limiting/)), Supabase docs ([API keys](https://supabase.com/docs/guides/getting-started/api-keys), [Pricing](https://supabase.com/pricing), [Billing](https://supabase.com/docs/guides/platform/billing-on-supabase)). Read December 2026.
 
-## 1. Important correction: Supabase does need a key (but it's safe in the browser)
+## 1. Supabase keys: what goes in the browser and what never does
 
-The project brief says Supabase's free tier needs no API key. The [mcp-api.netlify.app](https://mcp-api.netlify.app/) directory used in class lists Supabase as a free service. However, the **Supabase docs say every request to a Supabase project carries an API key.** The free plan is free; it isn't keyless.
+CleanConnect uses Supabase (Postgres database, Auth, Storage) on the **free plan, which costs nothing**. The browser app uses only the **project URL** and the **publishable key**. The publishable key is safe to ship because **Row Level Security (RLS) is on for every table**, so it can only reach rows a policy allows. The **secret key is never exposed to the browser**; it lives only in Netlify Functions environment variables. This matches the [Supabase API keys docs](https://supabase.com/docs/guides/getting-started/api-keys):
 
 | Key | Format | Where it may live | Why |
 |---|---|---|---|
@@ -114,7 +114,7 @@ Recommendation: **plain HTML + ES modules + a small build step (Vite)** keeps th
 | Table | Key columns | RLS idea |
 |---|---|---|
 | `profiles` | `id (= auth.uid)`, `role` (customer / host / manager / pro / admin), name, phone, language | user reads/updates own row; admins read all |
-| `pros` | `profile_id`, bio, services[], zip_codes[], hourly_rate, verified, insured, rating | public can read `verified = true` rows (limited columns via a view) |
+| `pros` | `profile_id`, bio, services[], zip_codes[], hourly_rate, verified, insured, rating | public reads verified pros through a `public_pros` view created **`with (security_invoker = true)`** and limited columns (see the rules below) |
 | `properties` | owner_id, address (encrypted fields), bedrooms, baths, access_notes (encrypted), ical_url | owner only; assigned pro sees access notes only for a confirmed booking within a time window (security-definer function) |
 | `bookings` | customer_id, pro_id, property_id, service, start_at, price_cents, fee_cents, status, stripe_payment_intent | customer and assigned pro read; status changes go **through functions** (server-side state machine) |
 | `availability` | pro_id, weekday, start, end / exceptions | pro manages own |
@@ -124,6 +124,38 @@ Recommendation: **plain HTML + ES modules + a small build step (Vite)** keeps th
 
 Rules:
 - **Enable RLS on every table.** Postgres checks table grants first, then RLS. A missing grant gives a permission error; a policy that matches nothing returns empty rows (Supabase docs).
+- **RLS best practices** from the Supabase [Row Level Security guide](https://supabase.com/docs/guides/database/postgres/row-level-security):
+  - Always name the role in a policy (`to authenticated` or `to anon`), so policies don't run for roles they weren't meant for.
+  - Wrap auth functions in a subselect, `(select auth.uid())`, so Postgres evaluates them once per query instead of once per row.
+  - **Index every column used in a policy** (e.g., `bookings.customer_id`, `bookings.pro_id`, `properties.owner_id`).
+  - Add explicit filters in client queries too (`.eq('customer_id', userId)`); don't rely on RLS alone to narrow results.
+  - **Views bypass RLS by default** (they run as their creator). On Postgres 15+, create views `with (security_invoker = true)` so the caller's RLS applies, or keep them in a schema the API doesn't expose.
+  - Security-definer functions also bypass RLS: put them in a non-exposed schema and check `auth.uid()` inside.
+
+```sql
+-- example migration: bookings
+alter table public.bookings enable row level security;
+create index on public.bookings (customer_id);
+create index on public.bookings (pro_id);
+
+create policy "customers read own bookings" on public.bookings
+  for select to authenticated
+  using ((select auth.uid()) = customer_id);
+
+create policy "assigned pro reads booking" on public.bookings
+  for select to authenticated
+  using ((select auth.uid()) = pro_id);
+-- no insert/update policies: status changes go through Netlify Functions (secret key)
+
+-- public directory of verified pros, RLS-respecting
+create view public.public_pros with (security_invoker = true) as
+  select profile_id, bio, services, zip_codes, rating from public.pros where verified;
+create policy "anyone reads verified pros" on public.pros
+  for select to anon, authenticated using (verified);
+-- With security_invoker, anon can also query public.pros directly, so keep private
+-- pro data (phone, address, payout and background-check info) in a separate table
+-- (e.g. pro_private) with owner/admin-only policies.
+```
 - **Prices are never trusted from the client.** `/api/checkout` recomputes the price with `src/shared/pricing.js` and creates the Stripe session.
 - **Booking status transitions** (requested → confirmed → in_progress → completed → paid_out / cancelled / disputed) happen only in functions using the secret key, triggered by Stripe webhooks and verified pro actions.
 - Use Supabase **Realtime** for live job status ("pro checked in") and **Storage** for checklist photos.

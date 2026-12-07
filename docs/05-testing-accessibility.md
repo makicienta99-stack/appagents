@@ -65,6 +65,22 @@ Run E2E with `--trace off` by default (turn traces on only to debug a failure), 
 
 ## 3. Accessibility requirements (WCAG 2.2 AA), applied to CleanConnect
 
+WCAG 2.2 (a W3C Recommendation) adds **9 success criteria** to WCAG 2.1 and **removes 4.1.1 Parsing** ([What's New in WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)). Level AA conformance means meeting every A and AA criterion. The new ones:
+
+| SC | Name | Level | CleanConnect impact |
+|---|---|---|---|
+| 2.4.11 | Focus Not Obscured (Minimum) | AA | Sticky header / bottom nav / cookie banner never fully hide the focused element |
+| 2.4.12 | Focus Not Obscured (Enhanced) | AAA | Nice to have |
+| 2.4.13 | Focus Appearance | AAA | Nice to have; we still use a thick, high-contrast focus ring |
+| 2.5.7 | Dragging Movements | AA | Map pin, checklist reorder and calendar drag all have tap/button alternatives |
+| 2.5.8 | Target Size (Minimum) | AA | Targets at least 24×24 CSS px (aim 44×44) |
+| 3.2.6 | Consistent Help | A | Help / WhatsApp / Call in the same place on every page |
+| 3.3.7 | Redundant Entry | A | Reuse saved address and property details; don't ask twice |
+| 3.3.8 | Accessible Authentication (Minimum) | AA | Magic link / OTP, paste allowed, password managers work, no puzzles |
+| 3.3.9 | Accessible Authentication (Enhanced) | AAA | Nice to have |
+
+Automated tools (axe) catch only part of these; 2.4.11, 2.5.7, 3.2.6 and 3.3.7 need manual checks in the release checklist.
+
 **Perceivable**
 - Text contrast **≥ 4.5:1** (≥ 3:1 for large text and for UI components and focus indicators). Check the teal brand color against white. `#0e7c86` on white is about 4.9:1; test every pair with a contrast checker.
 - Every image has an `alt`. Before/after photos get meaningful alt text ("Kitchen after deep clean"); decorative images get `alt=""`.
